@@ -1,6 +1,6 @@
 [project]
 name = "songpolish"
-version = "0.1.0"
+version = "0.1.1"
 description = "Automatic, gentle polishing for singer-songwriter recordings: noise cleanup, natural pitch correction, vocal/guitar tone and mastering."
 readme = "README.md"
 license = "GPL-3.0-only"

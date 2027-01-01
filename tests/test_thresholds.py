@@ -1,5 +1,7 @@
 import json
 import os
+import tempfile
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -101,3 +103,14 @@ def test_settings_accept_plain_strings_from_uis():
     s = Settings(pitch_mode="key", note_targeting="phrase")
     assert s.note_targeting is melody.TargetStrategy.PHRASE
     assert s.to_dict()["note_targeting"] == "phrase"
+
+
+def test_gui_never_restores_a_temporary_output_folder(tmp_path):
+    pytest.importorskip("PySide6")
+    from songpolish.gui.app import default_out_dir, startup_out_dir
+
+    persistent = Path.home() / "Music" / "my songs"
+    assert startup_out_dir(str(persistent)) == persistent
+    temporary = Path(tempfile.gettempdir()) / "gui_out"
+    for saved in (None, "", str(temporary)):
+        assert startup_out_dir(saved) == default_out_dir()

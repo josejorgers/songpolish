@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import traceback
 from dataclasses import replace
 from pathlib import Path
@@ -74,6 +75,20 @@ AMOUNT_SLIDERS = [
 def default_out_dir() -> Path:
     downloads = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DownloadLocation)
     return Path(downloads or Path.home()) / "polished"
+
+
+def startup_out_dir(saved: str | None) -> Path:
+    """The remembered output folder, unless it is a temporary one.
+
+    Temporary folders are emptied on reboot: a remembered one silently lost a user's songs.
+    """
+    if not saved or not saved.strip():
+        return default_out_dir()
+    path = Path(saved.strip()).expanduser()
+    temp_roots = {Path(tempfile.gettempdir()).resolve(), Path("/tmp").resolve()}
+    if any(path.resolve().is_relative_to(root) for root in temp_roots):
+        return default_out_dir()
+    return path
 
 
 class Worker(QObject):
@@ -571,7 +586,7 @@ class MainWindow(QMainWindow):
         """The last setup, songs list excluded; defaults on first run or a bad entry."""
         self.preset.setCurrentIndex(list(PRESETS).index(DEFAULT_PRESET))
         self.apply_settings(PRESETS[DEFAULT_PRESET], keep_thresholds=False)
-        self.out_row.edit.setText(str(self.store.value("out_dir", str(default_out_dir()))))
+        self.out_row.edit.setText(str(startup_out_dir(self.store.value("out_dir"))))
         saved = self.store.value("setup")
         if saved:
             try:
