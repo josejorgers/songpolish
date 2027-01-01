@@ -7,7 +7,7 @@ per platform:
 | Platform | File | Built on |
 |---|---|---|
 | Linux (x86-64, glibc 2.35+: Ubuntu 22.04+, Debian 12+, Fedora 36+) | `SongPolish-<v>-x86_64.AppImage` | ubuntu-22.04 |
-| macOS (Apple Silicon, 12+) | `SongPolish-<v>-macos-arm64.dmg` | macos-14 |
+| macOS (Apple Silicon, 12+) | `SongPolish-<v>-macos-arm64.dmg` | macos-15 |
 | Windows (x64, 10/11) | `SongPolish-<v>-windows-setup.exe` (per-user, no admin) | windows-latest |
 
 Each is ~1.2 GB unpacked (PyTorch alone is ~0.5 GB), roughly half that to download.

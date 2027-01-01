@@ -19,7 +19,7 @@ jobs:
         include:
           - os: ubuntu-22.04  # oldest glibc we support: the AppImage runs on 2.35+
             platform: linux
-          - os: macos-14  # Apple Silicon
+          - os: macos-15  # Apple Silicon
             platform: macos
           - os: windows-latest
             platform: windows
